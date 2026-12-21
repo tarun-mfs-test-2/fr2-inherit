@@ -1,0 +1,13 @@
+name: many-wf-04
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  use-secret:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Use MANY_WF_TOKEN
+        env:
+          TOKEN: ${{ secrets.MANY_WF_TOKEN }}
+        run: test -n "$TOKEN" && echo "secret is set"
