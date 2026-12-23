@@ -1,0 +1,13 @@
+name: org-many-wf-03
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  use-secret:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Use ORG_MANY_TOKEN
+        env:
+          TOKEN: ${{ secrets.ORG_MANY_TOKEN }}
+        run: test -n "$TOKEN" && echo "secret is set"
